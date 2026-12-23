@@ -1,12 +1,18 @@
 # KardBench 积木工坊
 
-用积木搭建卡牌效果，预览卡面，再导出图片或测试卡包。
+## 傻瓜式写卡，像拼拼图一样做一张牌
+
+**不用写代码。** 把「当 部署」拖到画布，再把「我方抽 1 张牌」扣到下面。想抽两张？直接把白框里的 **1** 改成 **2**。
+
+![两块积木拼出部署抽一张](docs/images/pair.png)
+
+[跟着操作截图做第一张牌](docs/guide.md#first) · [挑战三道积木拼图](docs/puzzles.md) · [开发文档](docs/developer.md)
 
 **[下载 Windows x64 内测版（含 KMod Studio）](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/download/v1.0.0-beta.1/KardBench-Workshop-Windows-x64.zip)** · [发行页面](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/tag/v1.0.0-beta.1)
 
 请下载上方 ZIP。仓库只存放使用说明，GitHub 自动生成的 Source code 压缩包不含程序。
 
-## [中文使用手册](docs/guide.md)
+## [图文使用手册](docs/guide.md)
 
 | 想做什么 | 打开对应章节 |
 | --- | --- |
@@ -15,6 +21,15 @@
 | 分享成品或换电脑 | [卡面与 PNG](docs/guide.md#art) · [备份、迁移与恢复](docs/guide.md#save) |
 | 在测试环境里使用 | [导出、装入和移除 PAK](docs/guide.md#pak) · [KMod Studio](docs/guide.md#kmod) |
 | 遇到问题 | [常见问题与反馈](docs/guide.md#help) |
+
+## 两块入门，十一块做组合效果
+
+| 部署时判断总部防御 | 回合结束时逐一处理相邻单位 |
+| --- | --- |
+| ![总部防御不超过10就加4，否则抽牌](docs/images/branch.png) | ![受伤则完全修复，否则解除压制](docs/images/both.png) |
+| 先选触发时机，再把比较条件塞进六边形。 | 把判断移进遍历里，每个邻居分别结算。 |
+
+两组都用工坊现有积木拼成。想从熟悉的牌入手，可以先[从官方牌只借一个动作](docs/guide.md#reuse)。
 
 ## 开始使用
 
