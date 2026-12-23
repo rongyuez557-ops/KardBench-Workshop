@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><link rel="icon" href="data:,"><title>KardBench · 积木工坊 · 离线版</title>
+<link rel="stylesheet" href="/studio.css">
+<header>
+<svg width="38" height="38" viewBox="0 0 40 40" fill="#7af0c6"><path d="M3 6h11l3 4h9V6h11v12H23l-3-4H3zm0 13h11l3 4h20v10H23l-3-4H3z"/></svg>
+<strong>积木工坊</strong><button id="introBtn" title="查看新手提示和群号">QQ 群 917829332 · 入门</button><i></i>
+<button id="props" onclick="document.body.classList.toggle('props')">卡面</button><button class="green" onclick="open12()">官方牌积木</button><button hidden id="undo10" onclick="undo10()">撤回展开</button><button onclick="library()">蓝图索引</button>
+<button class="task" onclick="submitCards('save')">保存全部</button><button id="installBtn" class="task">自动装包 · 关</button><button id="buildPak" class="task green" onclick="submitCards('build')">导出 PAK</button>
+<button onclick="fetch('/folder',{method:'POST',headers:{'X-Factory':'17'}})">打开目录</button></header>
+<main>
+<div class="left"><input id="query" type="search" placeholder="搜积木或牌名" autocomplete="off"><button id="samples19" style="background:#14695c;color:white;margin:6px 0">拆解示例</button><nav id="nav"></nav><button onclick="guide.showModal()" id="help">？ 使用方法</button></div>
+<div id="center"><div id="bar"><button title="撤销 Ctrl+Z" onclick="ws.undo(false)">↶</button><button title="重做" onclick="ws.undo(true)">↷</button>
+<button onclick="copy12(ws)">存入背包</button><button onclick="paste12(ws)">取出积木</button><button onclick="ws.cleanUp()">整理积木</button><button onclick="ws.zoomToFit()">全部可见</button><i></i><span id="summary"></span></div>
+<div id="space"></div>
+<div id="foot"><span id="notice">正在载入…</span></div></div>
+<aside>
+<div class="section"><b>当前卡牌</b><i></i><button onclick="restore()">还原此卡</button></div>
+<div class="switch"><button onclick="selectCard((idx+25)%26)">‹</button><select id="cards"></select><button onclick="selectCard((idx+1)%26)">›</button></div>
+<button id="visualOpen" type="button"><canvas width="80" height="112" id="visualMini"></canvas><span>修改卡图与预览<small>实时预览 · 导出 PNG</small></span><em>↗</em></button>
+<div id="card"><div class="cardtop"><b id="fee"></b><strong id="name"></strong><span id="stat"></span></div><div id="rules"></div></div>
+<div id="poolHint" hidden></div><button id="poolEdit" hidden>查看效果 · 自选候选牌</button><div id="identity"><label>卡牌类型<select id="kind"></select></label><label>所属国家<select id="nation"></select></label></div>
+<label>名称<input id="title" maxlength="32"></label>
+<div id="stats"></div>
+<h4 id="traitsTitle">自带词条</h4><div id="traits"></div>
+<div class="section"><b>卡牌介绍</b><i></i><button id="auto">恢复自动</button></div>
+<textarea rows="3" maxlength="240" id="intro" placeholder="留空时按积木自动生成。手写只改卡面文字，不改结算。"></textarea>
+<div id="warning"></div>
+<p class="note">介绍留空时自动生成。手写只改卡面文字。切换类型可找回各自的积木。</p>
+</aside></main>
+<dialog id="guide"><button onclick="guide.close()" class="close">关闭</button><h2>拼出第一条规则</h2>
+<p>① 从「事件」拖一块黄色积木到画布，选择我方或敌方。</p><p>② 拖入橙色「如果」紧贴事件，把绿色条件拖入空槽，使用「且」「或」「非」组合条件。</p>
+<p>③ 把动作拖进「那么」或「否则」的凹槽。点白色选项换目标，点数字改数值。无需条件时可将动作直接接在事件下。</p>
+<p>④ 同一张牌可放多组事件，按从上到下的顺序读取。右键可复制、删除，拖动空白处平移，按 Ctrl+Z 撤销。</p>
+<p>指令在打出时执行，反制只保留一个敌方事件。单位可以有多条规则。每个事件支持一组组合条件，每段最多 12 个动作。需要更多判断时可再拖一个相同时机。额外亡计只授予自身。</p>
+<p>白色下拉框可以切换同类效果。例如在「词条能力」中把获得守护改为获得闪击，在「条件」中把是单位改为是坦克。搜索旧名称会预选相应选项。换事件后，请重新核对下方目标。</p>
+<p>「目标筛选」提供指定、遍历与随机抽取。「范围光环」中的持续规则独立摆放。「生成开发」中的选中后动作要放进选择积木。双指向与单指向不能混用。</p>
+<p>「流程循环」控制执行次序。「变量记忆」中的临时变量只在当前事件有效。跨事件请用数字、标记、对象引用或列表。点击「拆解示例」可追加可撤销的组合。</p>
+<p>官方牌画布的「普通积木」也可按分类添加。选中积木后可查找使用同一具体效果的牌，或存入背包跨卡取出。整牌展开会替换当前卡槽，可撤回。</p>
+<p>自定义老兵是独立的形态标记，首次切换执行内部动作，后续用「若处于」读取。它不会让别的卡触发原生老兵事件。延迟积木每个位置只保留最后一次安排。费用光环与场上光环二选一。两阶段开发每个来源牌库至少三张。</p><p>在「目标筛选」找双指向，在「词条能力」找获得事件。双指向接在打出或部署下，再给后续动作选目标 A 或 B。单位的光环独立放置，防御门槛填 0 表示不限。获得事件的凹槽里，自身指持有者，我方随持有者阵营变化。</p><p>选择放在部署或打出时的末尾，每张牌限一个。定向开发自带惩戒、天气与进阶天气池。预报使用单独的触发类型。普通开发可固定三张，或从五张里随机展示三张。候选来自本工坊的 01 至 25 号卡。选择手牌不生成新牌。把「选中后」的动作拖入凹槽，修改被选中的那一张。加属性时请选择单位。</p>
+<p>召唤后可把单位动作的目标切到「刚召唤的单位」，仅引用同一段最近一次成功产生的对象，召唤失败则跳过。战斗动作要求双方阵营不同。指定单位的邻居不含中心。部分效果的「固定值」能切换为总部、记忆、单位数等实时数值。</p><p>二选一的两个凹槽都需要动作，选项文字自动生成。记忆 A、B、C 各自属于本牌。用「变量记忆」写入，在「条件」的绿色比较块里读取，可以和数字或另一个记忆比较。</p>
+<p>未连接的积木会暂存在本机草稿中。正式保存和打包前请先解决红色提示。作品保存在软件旁的「作品」文件夹。导出 PAK 会先保存全部卡槽，再编译到「导出」文件夹。</p></dialog>
+<dialog id="poolPanel"><button class="close" onclick="this.closest('dialog').close()">取消</button>
+<h2 id="poolTitle"></h2><div class="poolBar"><input id="poolFilter" placeholder="搜索卡名、效果或资产编号"><button id="pickAll">全选</button><button id="pickNone">清空</button></div>
+<div id="candidates"></div><div class="poolBar"><span id="poolCount"></span><button id="applyPool">应用到积木</button></div></dialog>
+<dialog id="refs"><button class="close" onclick="refs.close()">关闭</button><h2>全局蓝图 · 函数索引</h2><select id="source"><option value="dev">开发与天气 · 159</option><option value="war">战火号召 · 86</option><option value="func">全局函数 · 300</option><option value="cards">PC 卡牌蓝图 · 2397</option></select><input id="filter" placeholder="搜索惩戒、天气、目标、回调或资产名"><div id="results"></div></dialog>
+<script src="/blockly_compressed.js"></script><script src="/zh-hans.js"></script><dialog id="originals"><button class="close" onclick="$('originals').close()">关闭</button><h2 id="purpose10"></h2><p id="tip10"></p><input id="find10" placeholder="搜索中文卡名、牌组码、国家或资产名">　<span id="num10"></span><div id="matches10"></div></dialog><script src="/fourteen.js"></script><script src="/numbers14.js"></script><script src="/fifteen.js"></script><script src="/area15.js"></script><script src="/ten.js"></script><script src="/mix.js"></script><script src="/studio.js"></script>
+<link rel="stylesheet" href="/visual.css"><script src="/visual.js"></script>
+<link rel="stylesheet" href="/beta.css"><script src="/beta.js"></script><!-- Windows optional tool: no dependency for card editing or builds. -->
+<script>
+(()=>{
+ if(location.hostname!=='127.0.0.1'||!navigator.userAgent.includes('Windows'))return;
+ const url='/kmod/';
+ async function api(op){
+  const r=await fetch(url+op,{method:'POST',headers:{'X-Factory':'17'},signal:AbortSignal.timeout(6000)});
+  const data=await r.json();if(!r.ok)throw Error(data.message||'无法调用桌面工具');return data
+ }
+
+  const open=document.createElement('button');open.id='externalKMod';open.textContent='外部工具 ↗';open.title='KMod Studio · Windows 独立程序';
+  open.style.cssText='color:#145e59;background:#e1f3f0;border:1px solid #a8d5cd;white-space:nowrap';
+  document.querySelector('#bar i').before(open);
+  const d=document.createElement('dialog');d.id='kmodPanel';
+  d.style.cssText='width:min(480px,90vw);padding:0;border-radius:16px;border:0;color:#1c3548;box-shadow:0 22px 70px #10233855';
+  d.innerHTML=`<div style="background:#142b43;padding:20px 24px;color:white"><button style="float:right;color:white;border:1px solid #476481;background:transparent" type="button" id="closeKmod">关闭</button>
+  <div style="color:#8fe1cc;font-size:12px;letter-spacing:1px">外部工具　/　WINDOWS x64</div>
+  <div style="font-size:24px;font-weight:700;margin-top:7px">KMod Studio <small style="font-size:12px;font-weight:400">0.5.7 Debug</small></div></div>
+  <div style="padding:20px 24px;font-size:14px;line-height:1.75">
+  使用独立窗口编辑 <b>.kcard</b> 工程或查看蓝图。当前工坊的积木、卡槽和打包设置不会传入。
+  <button data-kmod="launch" style="display:block;width:100%;margin:16px 0;background:#087463;color:white;border:none;padding:12px">打开 KMod Studio　↗</button>
+  <div style="background:#f0f5f7;padding:12px 16px;border-radius:9px">
+  <b>示例工程</b>　可从 HandRandom.kcard 开始。<br>
+  <b>F7</b>　输出 .uasset 和 .uexp<br><b>F8</b>　打包并回读，文件保存在 Builds。</div>
+  <div style="display:flex;gap:10px;padding:14px 0 8px"><button data-kmod="examples" style="flex:1">打开示例目录</button><button data-kmod="builds" style="flex:1">打开输出目录</button></div>
+  <div role="status" style="font-size:12px;color:#4e6a80;min-height:24px">仅限电脑端使用。打包结果不会自动安装进游戏。</div></div>`;
+  document.body.append(d);open.onclick=()=>d.showModal();d.querySelector('#closeKmod').onclick=()=>d.close();
+  const label=d.querySelector('[role=status]'),buttons=d.querySelectorAll('[data-kmod]');
+  for(const btn of buttons)btn.onclick=async()=>{
+   buttons.forEach(x=>x.disabled=true);label.textContent='正在打开…';label.style.color='#34665b';
+   try{label.textContent=(await api(btn.dataset.kmod)).message}
+   catch(e){label.style.color='#ad3b33';label.textContent=e instanceof TypeError?'桌面工具未连接，请重新运行「积木工坊.exe」。':e.message}
+   finally{buttons.forEach(x=>x.disabled=false)}
+  }
+})();
+</script>
+
+<style>
+body>header{gap:7px;white-space:nowrap;overflow-x:auto}
+body>header button{flex-shrink:0}
+#introBtn{background:transparent;color:#ffe5a2;border:1px solid #ffffff44;font-size:13px}
+#bar{overflow-x:auto;white-space:nowrap}#bar>*{flex-shrink:0}
+#installer,#tipBox{color:#203750;background:white;border:0;box-shadow:0 12px 38px #102d4840;border-radius:14px;font-size:14px;line-height:1.6}
+#tipBox{position:fixed;z-index:3001;padding:17px 20px;width:min(342px,95vw);border:1px solid #aaccc5}
+#tipBox:before{content:'';position:absolute;top:-8px;left:var(--pointer);height:14px;width:14px;background:white;border:solid #aaccc5;border-width:1px 0 0 1px;transform:rotate(45deg)}
+#tipBox b{font-size:17px}#tipBox p{margin:7px 0 14px}
+#installer{width:min(570px,94vw);padding:24px;max-height:92vh}
+#installer h2{font-size:20px;margin:0 0 6px}
+#installer label{display:block;font-weight:600;margin:14px 0 5px}
+#installer input,#installer select{width:100%;padding:10px}
+#installer .targetPath{overflow-wrap:anywhere;background:#f1f6f7;border-radius:8px;padding:12px;margin:12px 0;white-space:pre-line;font-size:13px}
+#installer .actions,#tipBox .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#installer button,#tipBox button{font-size:13px}
+#installer .primary,#tipBox .primary,#installBtn.active{background:#087566;color:#fff;border-color:#087566}
+#installer button.danger{color:#a22d1b}
+#installer::backdrop{background:#10243788}
+@media(max-width:1300px){body>header{padding:0 8px}body>header button{font-size:12px;padding:8px}body>header svg{display:none}}
+</style>
+<div id="tipBox" hidden role="region" aria-label="造卡入门">
+<button style="float:right;padding:2px 8px" id="hideTip" aria-label="关闭提示">×</button>
+<b>从一张熟悉的官方牌开始</b>
+<p>点上方「官方牌积木」，搜一张牌，看看触发时机和效果怎么连接。先试「存一块」，返回后点「取出积木」，就能用在自己的卡上。</p>
+<div class="actions"><button class="primary" id="tryOfficial">去看官方牌</button><span>交流 QQ 群 <strong>917829332</strong></span></div>
+</div>
+<dialog id="installer">
+<button style="float:right" id="cancelInstall">关闭</button><h2>导出后自动装入游戏</h2>
+仅在本页面开启，刷新或关闭后恢复为仅导出。请先退出游戏，选择支持工坊卡表的 Windows 测试客户端。
+<label for="gameSelect">识别到的游戏目录</label>
+<div class="actions"><select style="flex:1;min-width:0" id="gameSelect"></select><button id="rescan">重新识别</button></div>
+<label for="gamePath">也可粘贴游戏根目录或 Paks 路径</label>
+<div class="actions"><input id="gamePath" style="flex:1;min-width:0" placeholder="例如 D:\Games\KARDS"><button id="validateGame">检查目录</button></div>
+<div id="installedPath" class="targetPath" role="status"></div>
+<div class="actions"><button id="enableInstall" disabled class="primary">确认开启</button><button id="disableInstall">仅导出</button><button class="danger" id="removeInstall" disabled>移除已装工坊包</button></div>
+<p style="margin-bottom:0;font-size:12px;color:#526979">保存和选目录不会写入游戏。导出时保留本地 PAK，仅更新本工坊安装的同名文件。关闭开关不会移除已装包。外部工具单独使用。</p>
+</dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),tip=el('tipBox'),anchor=document.querySelector('body>header button[onclick="open12()"]'),bar=anchor.parentElement;
+function place(){
+ if(tip.hidden)return;
+ const r=anchor.getBoundingClientRect(),x=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))
+ tip.style.left=x+'px';tip.style.top=r.bottom+14+'px';tip.style.setProperty('--pointer',Math.max(16,Math.min(tip.offsetWidth-30,r.left+r.width/2-x-7))+'px')
+}
+function hide(){tip.hidden=true;try{localStorage.setItem('workshop26.hint','done')}catch{}}
+function show(){tip.hidden=false;anchor.scrollIntoView({block:'nearest',inline:'nearest'});place()}
+el('introBtn').onclick=()=>tip.hidden?show():hide()
+el('hideTip').onclick=hide;el('tryOfficial').onclick=()=>{hide();anchor.click()}
+anchor.addEventListener('click',hide);window.addEventListener('resize',place);bar.addEventListener('scroll',place)
+document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!tip.contains(e.target)&&e.target!==el('introBtn'))hide()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden)hide()})
+try{if(!localStorage.getItem('workshop26.hint'))show()}catch{show()}
+const dialog=el('installer'),msg=el('installedPath'),input=el('gamePath'),list=el('gameSelect'),on=el('enableInstall'),remove=el('removeInstall'),button=el('installBtn')
+let checked='',version=0
+window.installPath=''
+async function call(action,path){
+ const r=await fetch('/install/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Factory':'17'},body:JSON.stringify({path})})
+ const data=await r.json();if(!r.ok)throw Error(data.message);return data
+}
+function reset(){version++;checked='';on.disabled=remove.disabled=true;msg.textContent='检查目录后再开启。'}
+async function check(){
+ reset();const n=version
+ try{const d=await call('check',input.value);if(n!==version)return
+ checked=d.path;msg.textContent='装包位置\n'+d.path+'\\'+d.name;on.disabled=false;remove.disabled=!d.exists
+ }catch(e){if(n===version)msg.textContent=e.message}
+}
+async function scan(){
+ reset();const n=version;msg.textContent='正在识别本机游戏目录…';list.replaceChildren(new Option('请选择目录',''))
+ try{const d=await call('detect','');if(n!==version)return
+ for(const path of d.paths)list.add(new Option(path,path))
+ input.value=window.installPath||d.previous||(d.paths.length===1?d.paths[0]:'');list.value=input.value
+ if(input.value)await check();else msg.textContent=d.paths.length?'发现多个客户端，请选择目标。':'未自动找到游戏，请粘贴目录。'
+ }catch(e){msg.textContent=e.message}
+}
+function setTarget(path){
+ window.installPath=path;button.textContent=path?'自动装包 · 开':'自动装包 · 关';button.classList.toggle('active',!!path);button.title=path||'开启后将导出的卡包复制到指定游戏目录'
+ el('buildPak').textContent=path?'导出并装入':'导出 PAK'
+}
+button.onclick=()=>{dialog.showModal();scan()}
+input.oninput=reset;list.onchange=()=>{input.value=list.value;check()}
+el('rescan').onclick=scan;el('validateGame').onclick=check
+el('cancelInstall').onclick=()=>dialog.close()
+on.onclick=()=>{if(checked){setTarget(checked);dialog.close()}}
+el('disableInstall').onclick=()=>{setTarget('');dialog.close()}
+remove.onclick=async()=>{
+ const path=checked;if(!path||!confirm('仅移除以下目录里由本工坊安装的卡包？\n'+path))return
+ try{const d=await call('remove',path);if(window.installPath===path)setTarget('');reset();msg.textContent=d.message}catch(e){msg.textContent=e.message}
+}
+})()
+</script>
+
+
+</html>

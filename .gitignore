@@ -1,0 +1,14 @@
+/build/
+**/bin/
+**/obj/
+__pycache__/
+*.pyc
+.vs/
+.vscode/
+作品/
+导出/
+*.pak
+*.user
+.env*
+.venv/
+*.zip

@@ -1,0 +1,29 @@
+@font-face{font-family:FactoryNum;src:url(/CardMake/Roboto-Black.woff2)}
+#visualOpen{width:100%;display:flex;align-items:center;gap:14px;margin:8px 0;padding:9px 13px;text-align:left;border:1px solid #b5d6d0;border-radius:10px;background:#f1faf8;color:#125e55;font-weight:700;font-size:15px}
+#visualOpen:hover{background:#dcf4ee}#visualOpen small{display:block;margin-top:3px;font-size:12px;color:#47736e;font-weight:400}#visualOpen em{margin-left:auto;font-size:19px}#visualMini{width:40px;height:56px;border-radius:3px;box-shadow:0 2px 5px #18392b44}
+#visualDialog{width:min(980px,96vw);max-width:96vw;max-height:95vh;padding:0;border:0;border-radius:16px;overflow:auto;color:#172d45;background:white;box-shadow:0 16px 70px #05182655}
+#visualDialog::backdrop{background:#0c1c35a8}
+#visualDialog *{box-sizing:border-box}#visualDialog button,#visualDialog select{font:inherit;font-size:13px;cursor:pointer;padding:8px 12px;background:white;color:#193650;border:1px solid #ccd7e3;border-radius:7px}
+#visualDialog button:hover{background:#e3f6f1}#visualDialog button:disabled{opacity:.5;cursor:wait}
+#visualDialog .vtop,#visualDialog .vrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#visualDialog .vtop{padding:15px 20px;background:#152c46;color:white;font-size:17px}
+#visualDialog .vtop span{font-size:13px;color:#abd6d5}
+#visualDialog .vtop button{margin-left:auto;background:transparent;border-color:#52708c;color:white}
+#visualDialog .vbody{display:grid;grid-template-columns:1.14fr 1fr}
+#visualDialog .vstage{background:radial-gradient(ellipse at center,#486574,#1b3345);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px 14px;color:#d5e5eb;min-height:450px}
+#visualDialog .vstage canvas{width:min(42vw,45vh,404px);max-width:100%;height:auto;box-shadow:0 8px 26px #0006;border-radius:3%;cursor:grab;touch-action:none}
+#visualDialog .vstage canvas:active{cursor:grabbing}
+#visualDialog .vstage small{font-size:12px;text-align:center}
+#visualDialog .vtools{padding:20px 23px;min-width:0;font-size:14px;line-height:1.45}
+#visualDialog .vtools h3{font-size:15px;margin:0 0 10px}
+#visualDialog .vtools p{font-size:12px;color:#587086;margin:8px 0 12px}
+#visualDialog .vtools hr{border:0;border-top:1px solid #e2eaf0;margin:15px 0}
+#visualDialog .vtools label{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:13px;margin:9px 0}
+#visualDialog input[type=range]{flex:1;width:80px;accent-color:#138470;min-width:50px;padding:0}
+#visualDialog output{min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+#visualDialog .vrow select{width:auto;max-width:100%}#visualDialog .vrow b{margin-right:auto}
+#visualDialog button.primary,#visualDialog button.selected{background:#087966;border-color:#087966;color:white}
+#visualDialog .vbottom{padding:12px 20px;border-top:1px solid #d9e4eb;display:flex;align-items:center;gap:8px}
+#visualDialog #vmsg{font-size:12px;color:#526c7f;flex:1}
+#visualDialog [hidden]{display:none!important}
+@media(max-width:760px){#visualDialog .vbody{grid-template-columns:1fr}#visualDialog .vstage{min-height:0}#visualDialog .vstage canvas{width:min(56vw,36vh)}}

@@ -11,7 +11,7 @@
 <a id="start"></a>
 ## 1. 启动工坊
 
-1. 在发行页下载 **KardBench-Workshop-Windows-x64.zip**。GitHub 自动生成的 `Source code` 压缩包里只有仓库文档。
+1. 在发行页下载 **KardBench-Workshop-Windows-x64.zip**。GitHub 自动生成的 `Source code` 压缩包不含可直接运行的工坊。
 2. 将整个 ZIP 解压到可写的新文件夹，例如 `D:\KardBench-Workshop`。保留程序旁的 `_internal`、`组件` 和 `外部工具` 文件夹。
 3. 双击 **积木工坊.exe**。默认浏览器会打开本机工坊页面，建议使用 Edge 或 Chrome。以后也从这个程序启动。
 4. 关掉入门提示即可开始。想再看一次，点顶部 **QQ 群 917829332 · 入门**。

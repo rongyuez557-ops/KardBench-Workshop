@@ -10,7 +10,13 @@
 
 **[下载 Windows x64 内测版（含 KMod Studio）](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/download/v1.0.0-beta.1/KardBench-Workshop-Windows-x64.zip)** · [发行页面](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/tag/v1.0.0-beta.1)
 
-请下载上方 ZIP。仓库只存放使用说明，GitHub 自动生成的 Source code 压缩包不含程序。
+玩家请下载上方 ZIP。GitHub 自动生成的 Source code 压缩包不含可运行程序。
+
+## 开源开发
+
+**[浏览工坊源码](src) · [Windows 构建与测试](docs/build.md) · [GPL-3.0-only](LICENSE)**
+
+前端、桌面服务、积木编译器和卡牌注册工具已公开。开发者请从 `main` 分支获取代码，构建时另需内测版 ZIP 中的依赖和模板。第三方工具及游戏素材沿用各自的许可条件。
 
 ## [图文使用手册](docs/guide.md)
 

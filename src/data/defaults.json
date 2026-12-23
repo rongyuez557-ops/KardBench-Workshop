@@ -1,0 +1,1161 @@
+[
+  {
+    "title": "空白图纸·先遣队",
+    "name": "card_unit_mod_blueprint_scout1",
+    "code": "Za",
+    "id": 5113,
+    "cost": 4,
+    "atk": 4,
+    "hp": 4,
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 2,
+            "target": "allySide"
+          },
+          {
+            "op": "damageEnemy",
+            "n": 1,
+            "target": "enemySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "01·通信兵",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test01",
+    "id": 5121,
+    "code": "Zb",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "02·爆破组",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test02",
+    "id": 5122,
+    "code": "Zc",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "damageEnemy",
+            "n": 1,
+            "target": "enemySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "damageEnemy",
+            "n": 2,
+            "target": "enemySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "03·敢死队",
+    "cost": 1,
+    "atk": 3,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test03",
+    "id": 5123,
+    "code": "Zd",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "damageSelf",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "heal",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "damageEnemy",
+            "n": 1,
+            "target": "enemySide"
+          },
+          {
+            "op": "slot",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "shuffle",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "spawnFront",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "enemyDiscard",
+            "n": 1,
+            "target": "enemySide"
+          },
+          {
+            "op": "temp",
+            "n": 1,
+            "target": "randomEnemy"
+          },
+          {
+            "op": "grant",
+            "n": 1,
+            "children": [
+              {
+                "op": "slot",
+                "n": 1,
+                "target": "allySide"
+              }
+            ]
+          },
+          {
+            "op": "develop",
+            "n": 1,
+            "random": false,
+            "pool": [
+              1,
+              2,
+              3
+            ],
+            "children": [
+              {
+                "op": "pickedBlitz",
+                "n": 1
+              },
+              {
+                "op": "pickedDefense",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 2,
+            "target": "allySide"
+          },
+          {
+            "op": "loseSlot",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "enemySlot",
+            "n": 1,
+            "target": "enemySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "04·野战医院",
+    "cost": 1,
+    "atk": 1,
+    "hp": 2,
+    "name": "card_unit_mod_blueprint_test04",
+    "id": 5124,
+    "code": "Ze",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "heal",
+            "n": 2,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "heal",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "05·军需处",
+    "cost": 2,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test05",
+    "id": 5125,
+    "code": "Zf",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "credit",
+            "n": 2,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "credit",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "06·筑路队",
+    "cost": 2,
+    "atk": 1,
+    "hp": 2,
+    "name": "card_unit_mod_blueprint_test06",
+    "id": 5126,
+    "code": "Zg",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "slot",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "damageEnemy",
+            "n": 1,
+            "target": "enemySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "07·突击队",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test07",
+    "id": 5127,
+    "code": "Zh",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "attack",
+            "n": 2,
+            "target": "self"
+          },
+          {
+            "op": "GiveBlitz",
+            "n": 1,
+            "target": "self"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "draw",
+            "n": 1,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "08·筑垒班",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test08",
+    "id": 5128,
+    "code": "Zi",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "defense",
+            "n": 3,
+            "target": "self"
+          },
+          {
+            "op": "GiveGuard",
+            "n": 1,
+            "target": "self"
+          }
+        ],
+        "otherwise": []
+      },
+      {
+        "event": "OnDestroyed",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "heal",
+            "n": 2,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "09·追加预算",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test09",
+    "id": 5129,
+    "code": "Zj",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": {
+          "kind": "pay",
+          "n": 1,
+          "left": ""
+        },
+        "actions": [
+          {
+            "op": "draw",
+            "n": 2,
+            "target": "allySide"
+          }
+        ],
+        "otherwise": [
+          {
+            "op": "draw",
+            "n": 1,
+            "target": "allySide"
+          }
+        ]
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "10·轮值卫兵",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test10",
+    "id": 5130,
+    "code": "Zk",
+    "rules": [
+      {
+        "event": "OnOtherCardPlayedFromHand",
+        "team": "ally",
+        "test": {
+          "kind": "once",
+          "left": ""
+        },
+        "actions": [
+          {
+            "op": "defense",
+            "n": 1,
+            "target": "self"
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "11·舰队调令",
+    "cost": 1,
+    "atk": 1,
+    "hp": 2,
+    "name": "card_unit_mod_blueprint_test11",
+    "id": 5131,
+    "code": "Zl",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "directed",
+            "n": 1,
+            "preset": "navy",
+            "children": []
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "12·突击招募",
+    "cost": 1,
+    "atk": 2,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test12",
+    "id": 5132,
+    "code": "Zm",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "test": null,
+        "actions": [
+          {
+            "op": "directed",
+            "n": 1,
+            "preset": "commando",
+            "children": []
+          }
+        ],
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "毛利营",
+    "cost": 2,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test13",
+    "id": 5133,
+    "code": "ZA",
+    "rules": [
+      {
+        "event": "OnOtherCardBecomingVeteran",
+        "team": "ally",
+        "actions": [
+          {
+            "op": "attack",
+            "n": 2,
+            "target": "self"
+          },
+          {
+            "op": "defense",
+            "n": 2,
+            "target": "self"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [
+      "hasGuard"
+    ],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Anzac",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "新西兰陆军护理队",
+    "cost": 3,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test14",
+    "id": 5134,
+    "code": "ZB",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "slot",
+            "n": 1,
+            "target": "allySide"
+          },
+          {
+            "op": "heal",
+            "n": 3,
+            "target": "allySide"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Anzac",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "第 46 突击队",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test15",
+    "id": 5135,
+    "code": "ZC",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "ref",
+            "n": 1,
+            "asset": "card_event_blast",
+            "left": "ally",
+            "zone": "hand"
+          },
+          {
+            "op": "ref",
+            "n": 1,
+            "asset": "card_event_plan",
+            "left": "ally",
+            "zone": "hand"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Britain",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "直布罗陀巨岩",
+    "cost": 4,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test16",
+    "id": 5136,
+    "code": "ZD",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "twice",
+            "n": 1,
+            "left": "enemy",
+            "right": "ally"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Britain",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "持续施压",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test17",
+    "id": 5137,
+    "code": "ZE",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "hitUnit",
+            "n": 1,
+            "target": "picked",
+            "amount": "spent"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Germany",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "步兵第二百三十八联队",
+    "cost": 2,
+    "atk": 2,
+    "hp": 3,
+    "name": "card_unit_mod_blueprint_test18",
+    "id": 5138,
+    "code": "ZF",
+    "rules": [
+      {
+        "event": "Power",
+        "team": "",
+        "actions": [
+          {
+            "op": "power",
+            "n": 2,
+            "threshold": 3
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [
+      "hasBlitz"
+    ],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Japan",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "安德斯军团",
+    "cost": 1,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test19",
+    "id": 5139,
+    "code": "ZG",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "draw",
+            "n": 2,
+            "target": "allySide"
+          },
+          {
+            "op": "damageSelf",
+            "n": 2,
+            "target": "allySide"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Poland",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "第 28 步兵团",
+    "cost": 2,
+    "atk": 2,
+    "hp": 3,
+    "name": "card_unit_mod_blueprint_test20",
+    "id": 5140,
+    "code": "ZH",
+    "rules": [
+      {
+        "event": "OnSurvivedCombat",
+        "team": "",
+        "actions": [
+          {
+            "op": "attack",
+            "n": 1,
+            "target": "self"
+          },
+          {
+            "op": "defense",
+            "n": 1,
+            "target": "self"
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [
+      "hasBlitz"
+    ],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "Poland",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "泥泞季",
+    "cost": 2,
+    "atk": 1,
+    "hp": 1,
+    "name": "card_unit_mod_blueprint_test21",
+    "id": 5141,
+    "code": "ZI",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "scan",
+            "n": 1,
+            "zone": "board",
+            "left": "any",
+            "filter": "unit",
+            "nation": "any",
+            "threshold": 99,
+            "children": [
+              {
+                "op": "calc",
+                "n": 0,
+                "left": "item.op",
+                "relation": "+",
+                "children": [
+                  {
+                    "op": "hitUnit",
+                    "n": 1,
+                    "target": "item",
+                    "amount": "calc"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "order",
+    "nation": "Soviet",
+    "intro": "",
+    "operation": 0
+  },
+  {
+    "title": "气象调度",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test22",
+    "id": 5142,
+    "code": "ZJ",
+    "rules": [
+      {
+        "event": "Price",
+        "team": "",
+        "actions": [
+          {
+            "op": "price",
+            "n": -1,
+            "zone": "both",
+            "filter": "weather",
+            "nation": "any",
+            "threshold": 99
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      },
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "forecast",
+            "n": 1,
+            "children": []
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "USA",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "分层防护",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test23",
+    "id": 5143,
+    "code": "ZK",
+    "rules": [
+      {
+        "event": "Limit",
+        "team": "",
+        "actions": [
+          {
+            "op": "limit",
+            "n": 2,
+            "filter": "infantry",
+            "nation": "any",
+            "threshold": 99
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      },
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "scan",
+            "n": 1,
+            "zone": "deck",
+            "left": "ally",
+            "filter": "infantry",
+            "nation": "any",
+            "threshold": 99,
+            "children": [
+              {
+                "op": "take",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "USA",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "前线教官",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test24",
+    "id": 5144,
+    "code": "ZL",
+    "rules": [
+      {
+        "event": "OnMoveToFrontline",
+        "team": "",
+        "actions": [
+          {
+            "op": "upgrade",
+            "n": 1,
+            "children": [
+              {
+                "op": "attack",
+                "n": 2,
+                "target": "self"
+              },
+              {
+                "op": "GiveShock",
+                "n": 1,
+                "target": "self"
+              }
+            ]
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      },
+      {
+        "event": "OnEndOfTurn",
+        "team": "ally",
+        "actions": [
+          {
+            "op": "phase",
+            "n": 1,
+            "left": "vet",
+            "children": [
+              {
+                "op": "draw",
+                "n": 1,
+                "target": "allySide"
+              }
+            ]
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "USA",
+    "intro": "",
+    "operation": 1
+  },
+  {
+    "title": "接力突击",
+    "cost": 1,
+    "atk": 1,
+    "hp": 4,
+    "name": "card_unit_mod_blueprint_test25",
+    "id": 5145,
+    "code": "ZM",
+    "rules": [
+      {
+        "event": "OnPlayedFromHand",
+        "team": "",
+        "actions": [
+          {
+            "op": "ref",
+            "n": 1,
+            "asset": "card_unit_light_infantry",
+            "left": "ally",
+            "zone": "board"
+          },
+          {
+            "op": "bind",
+            "n": 1,
+            "target": "spawned",
+            "children": [
+              {
+                "op": "GiveBlitz",
+                "n": 1,
+                "target": "saved"
+              }
+            ]
+          },
+          {
+            "op": "later",
+            "n": 1,
+            "target": "spawned",
+            "trigger": "OnEndOfTurn",
+            "children": [
+              {
+                "op": "defense",
+                "n": 2,
+                "target": "saved"
+              }
+            ]
+          }
+        ],
+        "test": null,
+        "otherwise": []
+      }
+    ],
+    "traits": [],
+    "armor": 0,
+    "kind": "infantry",
+    "nation": "USA",
+    "intro": "",
+    "operation": 1
+  }
+]
