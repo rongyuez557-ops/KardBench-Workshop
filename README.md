@@ -6,6 +6,16 @@
 
 请下载上方 ZIP。仓库只存放使用说明，GitHub 自动生成的 Source code 压缩包不含程序。
 
+## [中文使用手册](docs/guide.md)
+
+| 想做什么 | 打开对应章节 |
+| --- | --- |
+| 第一次造卡 | [启动工坊](docs/guide.md#start) · [从零拼出部署抽牌](docs/guide.md#first) |
+| 借用一张牌的效果 | [拆解官方牌与背包复用](docs/guide.md#reuse) · [条件分支与遍历相邻单位](docs/guide.md#logic) |
+| 分享成品或换电脑 | [卡面与 PNG](docs/guide.md#art) · [备份、迁移与恢复](docs/guide.md#save) |
+| 在测试环境里使用 | [导出、装入和移除 PAK](docs/guide.md#pak) · [KMod Studio](docs/guide.md#kmod) |
+| 遇到问题 | [常见问题与反馈](docs/guide.md#help) |
+
 ## 开始使用
 
 完整解压到可写目录，双击「积木工坊.exe」。首次打开建议从「官方牌积木」选一张熟悉的牌，把动作存进背包，再取到自己的画布上。
