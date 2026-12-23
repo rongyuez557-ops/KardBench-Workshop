@@ -202,6 +202,13 @@
 <a id="kmod"></a>
 ## 8. 使用外部工具 KMod Studio
 
+随包提供的 **KMod Studio 0.5.7 Debug（Windows x64）** 是独立的第三方蓝图编辑器。本项目提供[调用入口](https://github.com/rongyuez557-ops/KardBench-Workshop/blob/main/src/desktop/kmod_desktop.py)。随包说明未注明该版本的源码仓库。
+
+[CCB-TEAM](https://github.com/CCB-TEAM) 维护的 KARDS 模组项目可供参考：
+
+- [kmod-docs](https://github.com/CCB-TEAM/kmod-docs) — KMod 开源文档，可直接[在线阅读中文文档](https://ccb-team.github.io/kmod-docs/)。
+- [KMod-Loader-Windows](https://github.com/CCB-TEAM/KMod-Loader-Windows) — Windows 版 KARDS 模组加载器，支持 Lua 和 C++ 模组。
+
 点画布工具栏 **外部工具 ↗**。先点「打开示例目录」找到 `HandRandom.kcard`，再点「打开 KMod Studio」并在工具中打开示例。建议先复制一份再练习。
 
 - **F7** 输出 `.uasset` 和 `.uexp`。

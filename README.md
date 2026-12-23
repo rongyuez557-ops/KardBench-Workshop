@@ -1,8 +1,12 @@
-# KardBench 积木工坊
+# 像用 Scratch 一样写卡
 
-## 傻瓜式写卡，像拼拼图一样做一张牌
+**项目仓库**　[rongyuez557-ops/KardBench-Workshop](https://github.com/rongyuez557-ops/KardBench-Workshop)
 
-**不用写代码。** 把「当 部署」拖到画布，再把「我方抽 1 张牌」扣到下面。想抽两张？直接把白框里的 **1** 改成 **2**。
+**KARDS 模组相关仓库**　[CCB-TEAM/kmod-docs](https://github.com/CCB-TEAM/kmod-docs) · [CCB-TEAM/KMod-Loader-Windows](https://github.com/CCB-TEAM/KMod-Loader-Windows)
+
+**傻瓜式写卡，拖两块积木就能做出第一个效果。**
+
+把「当 部署」拖到画布，再把「我方抽 1 张牌」扣到下面。想抽两张？直接把白框里的 **1** 改成 **2**。
 
 ![两块积木拼出部署抽一张](docs/images/pair.png)
 
@@ -63,7 +67,14 @@
 
 点击顶部 QQ 群 917829332 重新查看提示。官方牌积木里搜索卡名，点选效果后「存一块」，回到自己的画布点「取出积木」。
 
-### 外部工具
+### 外部工具 · KMod Studio
+
+随包提供的 **KMod Studio 0.5.7 Debug（Windows x64）** 是独立的第三方蓝图编辑器。本项目提供[调用入口](https://github.com/rongyuez557-ops/KardBench-Workshop/blob/main/src/desktop/kmod_desktop.py)。随包说明未注明该版本的源码仓库。
+
+[CCB-TEAM](https://github.com/CCB-TEAM) 维护的 KARDS 模组项目可供参考：
+
+- [kmod-docs](https://github.com/CCB-TEAM/kmod-docs) — KMod 开源文档，可直接[在线阅读中文文档](https://ccb-team.github.io/kmod-docs/)。
+- [KMod-Loader-Windows](https://github.com/CCB-TEAM/KMod-Loader-Windows) — Windows 版 KARDS 模组加载器，支持 Lua 和 C++ 模组。
 
 在画布工具栏点击「外部工具 ↗」打开 KMod Studio 或示例。外部工具的工程、输出和工坊卡槽互相独立。
 
