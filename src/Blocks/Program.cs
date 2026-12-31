@@ -109,6 +109,8 @@ foreach(var gift in gifts){
 var delays=top.Where(x=>x.op=="later").ToArray();
 string DelayKey(Block a)=>"TenDelay"+Array.FindIndex(delays,x=>ReferenceEquals(x,a));
 var price=top.SingleOrDefault(x=>x.op=="price");
+var afterAdjust3=top.SingleOrDefault(x=>x.op=="afterAdjust3");
+var adjust3=top.SingleOrDefault(x=>x.op=="adjust3");
 var limit=top.SingleOrDefault(x=>x.op=="limit");
 var power=top.SingleOrDefault(x=>x.op=="power");
 var modifier14=top.SingleOrDefault(x=>x.op=="damageFormula14");
@@ -120,6 +122,7 @@ if(price!=null&&aura!=null)throw new InvalidDataException("同一来源只能放
 var extra=new List<string>();
 if(price!=null)extra.AddRange(priceEvents);
 if(power!=null||modifier14!=null)extra.Add(powerFn);
+if(adjust3!=null&&(!unit||limit!=null))throw new InvalidDataException("伤害增减限单位，不能与减伤上限并存");
 if(limit!=null)extra.Add(capFn);
 if(extra.Count>0&&!unit)throw new InvalidDataException("持续规则只适用于单位");
 foreach(var delay in delays)extra.Add(delay.trigger is "OnEndOfTurn" or "OnStartOfTurn"?delay.trigger:throw new InvalidDataException("延迟时机错误"));
@@ -130,7 +133,15 @@ foreach(var cb in callbacks){
  var srcFile=library.events[cb].source;
  if(srcFile!=null){
   var donor13=srcFile.StartsWith("callback13/")?Read13("inputs/"+srcFile):Read("inputs/events/"+srcFile);
-  if(!asset.Exports.OfType<FunctionExport>().Any(f=>f.ObjectName.ToString()==cb))c.AddOverride(new CardPatch(donor13),cb);
+  if(!asset.Exports.OfType<FunctionExport>().Any(f=>f.ObjectName.ToString()==cb)){
+   var created=c.AddOverride(new CardPatch(donor13),cb);
+   if(cb=="OnOtherCardConverted")foreach(var field in created.LoadedProperties.OfType<FArrayProperty>()){
+    var inner=field.Inner;
+    inner.Name=c.Name(inner.Name.ToString());
+    inner.SerializedType=c.Name(inner.SerializedType.ToString());
+    inner.RepNotifyFunc=c.Name("None");
+   }
+  }
  }
 }
 bool Picks14(Num14 x)=>x!=null&&(x.role=="picked"||TestPick13(x.filter)||Picks14(x.x)||Picks14(x.y));
@@ -317,13 +328,20 @@ string Emit(string callback){
  var flow=new Flow();
  KismetExpression id=c.Member("cardID"),side=c.Member("side"),actor=c.Self();
  bool gifted=false;
- KismetExpression item=null,saved=null,result=null;
+ KismetExpression item=null,saved=null,result=null,staticPoolItem=null;
  EX_LocalVariable drawn=null;
  string zone=null;int level=0;
+ if(callback=="OnOtherCardRetreat")flow.Add(c.SetBool(c.Out(c.Local(fn,"stopAction")),Flag(false)));
+ if(callback=="OnDestructionEffectTriggered")flow.Add(c.Set(c.Out(c.Local(fn,"TriggerMultiple")),Int(0)));
+ if(callback=="BlockCardFromBeingPlayedFromHand"){
+  flow.Add(c.SetBool(c.Out(c.Local(fn,"blocked")),Flag(false)));
+  foreach(var key3 in new[]{"reason","reasonParam1","reasonParam2"})flow.Add(c.Set(c.Out(c.Local(fn,key3)),Text("")));
+  if(rules.Any(r=>r.actions.Concat(r.otherwise).Any(a=>a.op!="block3")))throw new InvalidDataException("打出检查仅能阻止打出");
+ }
  if(callback=="OnOtherCardAttacks")flow.Add(c.SetBool(c.Out(c.Local(fn,"stopAttack")),Flag(false)),c.SetBool(c.Out(c.Local(fn,"AttackedAndStopped")),Flag(false)));
  if(callback=="OnBeforeOtherCardDeploymentTrigger")flow.Add(c.SetBool(c.Out(c.Local(fn,"cancelDeploymentEffect")),Flag(false)));
  if(callback is "OnCardDealDamage" or "OnCounterMeasureTriggered")flow.Add(c.SetBool(c.Out(c.Local(fn,"qqq")),Flag(false)));
- if(callback==powerFn&&modifier14==null||callback==capFn){
+ if(callback==powerFn&&modifier14==null||callback==capFn&&adjust3==null){
   c.Damage10(callback==powerFn?power:limit,flow,fn);flow.Finish();c.ReplaceFunction(fn,flow);return "";
  }
 
@@ -457,7 +475,20 @@ string Emit(string callback){
     var card16=Object14(x.kind=="n16_A"?"first":"second");var value16=c.Variable(key,"Int",fn);
     flow.Unless(c.Valid(card16),done);flow.Add(c.NativeOn(card16,Attr14(x.attr),value16));return (value16,"目标"+x.kind[^1]+AttrName14(x.attr));
    }
-   if(x.kind=="n16_damage"&&callback is "OnOtherCardReceiveDamage" or "OnOtherCardDealDamage" or "OnReceiveDamage" or "OnCardDealDamage")return(c.Local(fn,"damage"),"本次伤害");
+   if(x.kind=="ks3_armor"){
+    var target=Object14(x.role);var armor3=Temp15("Int");
+    flow.Unless(c.Valid(target),done);flow.Add(c.NativeOn(target,"getTotalHeavyArmor",armor3));
+    return(armor3,library.targets[x.role]+"重甲");
+   }
+   if(x.kind=="ks3_spent"){
+    var field3=callback switch{
+     "OnOperationKreditsSpent" or "OnOtherCardOperationKreditsSpent"=>"kreditsSpent",
+     "OnAfterAttack" or "OnAfterOtherCardAttacks"=>"attackCost",
+     "OnMoveToFrontline" or "OnOtherCardMoveToFrontline"=>"moveCost",
+     _=>throw new InvalidDataException("此时机没有行动花费")};
+    return(c.Local(fn,field3),"本次行动花费");
+   }
+   if(x.kind=="n16_damage"&&callback is capFn or "OnOtherCardReceiveDamage" or "OnOtherCardDealDamage" or "OnReceiveDamage" or "OnCardDealDamage")return(c.Local(fn,"damage"),"本次伤害");
    if(x.kind=="n16_gained"&&callback is "OnAfterOtherCardGainDefense" or "OnAfterGainDefense")return(c.Local(fn,"defenseGained"),"本次获得的防御");
    if(x.kind=="n16_delta"&&callback=="OnAfterOtherCardChangeAttack")return(c.Local(fn,"changedAmount"),"本次攻击变化");
    if(x.kind.StartsWith("n16_"))throw new InvalidDataException("本事件不提供这个数值");
@@ -519,7 +550,9 @@ string Emit(string callback){
    if(k=="p14_topNavy"){
     flow.Add(c.CardFunctions("IsTopDeckNavy",Side(t.left=="enemy"),ok));return (ok,Side14(t.left)+def.text);
    }
-   if(k is "p14_fromAttack" or "p14_fromFight"){
+   if(k is "p14_fromAttack" or "p14_fromFight" or "p14_retaliation"){
+    if(callback==capFn&&k!="p14_fromFight")return (c.Local(fn,def.fn),def.text);
+    if(k=="p14_retaliation")throw new InvalidDataException("防守伤害条件仅可放在结算伤害增减");
     if(callback!=powerFn)throw new InvalidDataException("伤害来源条件请放在改写伤害的条件槽");
     return (c.Local(fn,def.fn),def.text);
    }
@@ -598,7 +631,7 @@ string Emit(string callback){
      return (cond.kind=="p16_room"?c.Math("Not_PreBool",full):full,Side14(cond.left)+text16);
     }
     if(cond.kind is "p16_combat" or "p16_counter" or "p16_redirect" or "p16_attack" or "p16_fallen" or "p16_fight" or "p16_together"){
-     if(callback!=catalog.predicates13[cond.kind].fn)throw new InvalidDataException("请在对应事件下读取"+text16);
+     if(callback!=catalog.predicates13[cond.kind].fn&&!(cond.kind=="p16_redirect"&&callback=="OnCardDealDamage"))throw new InvalidDataException("请在对应事件下读取"+text16);
      var prop16=cond.kind switch{"p16_combat"=>"isCombatDamage","p16_counter"=>"CounterDamage","p16_redirect"=>"isRedirected","p16_attack"=>"fromAttack","p16_fallen"=>"destroyedInCombat","p16_fight"=>"destroyedInFight",_=>"selfIsAlsoGettingDestroyed"};
      return (c.Local(fn,prop16),text16);
     }
@@ -642,11 +675,33 @@ string Emit(string callback){
     return (edge,cond.kind=="leftEdge"?"打出时在手牌最左":"打出时在手牌最右");
    }
    if(cond.kind!=null&&catalog.predicates13.TryGetValue(cond.kind,out var test13)){
+    if(cond.kind is "ks3_death" or "ks3_combat"){
+     if(callback!=test13.fn)throw new InvalidDataException("事件条件不匹配");
+     return(c.Local(fn,cond.kind=="ks3_death"?"SelfAlsoDestroyed":"isCombatDamage"),test13.text);
+    }
     if(cond.kind.StartsWith("p15_"))return Test15(cond,test13);
     if(cond.kind.Contains("14_"))return Predicate14(cond,test13);
     KismetExpression obj=Object14(cond.left);
+    // Match card_event_mountain_offense: static templates store the intrinsic flag.
+    // Use object identity so nested scans and live units keep their dynamic getter.
+    if(cond.kind=="is13_alpine" && staticPoolItem!=null && ReferenceEquals(obj,staticPoolItem))
+     return (c.ValueOn(obj,"hasAlpine"), library.targets[cond.left]+test13.text);
     if(obj==null)throw new InvalidDataException("条件缺少对应的目标");
     flow.Unless(c.Valid(obj),checkExit13);
+    if(cond.kind=="ks3_targets"){
+     var match3=Temp15("Bool");flow.Add(c.SetBool(match3,Flag(false)));
+     foreach(var field3 in new[]{"currentTarget","secondTarget"}){
+      var skip3="SkipTarget"+(++i);var pick3=Temp15("Object");
+      flow.Add(c.SetObject(pick3,c.ValueOn(obj,field3)));flow.Unless(c.Valid(pick3),skip3);
+      flow.Add(c.SetBool(match3,c.Math("BooleanOR",match3,c.Math("EqualEqual_IntInt",c.ValueOn(pick3,"cardID"),id))));
+      flow.Label(skip3,new EX_Nothing());
+     }
+     return(match3,library.targets[cond.left]+test13.text);
+    }
+    if(cond.kind is "ks3_seen" or "ks3_mobilized" or "ks3_suppressed" or "ks3_salvaged")
+     return (c.ValueOn(obj,test13.fn),library.targets[cond.left]+test13.text);
+    if(cond.kind=="ks3_elite")
+     return (c.Math("EqualEqual_ByteByte",c.ValueOn(obj,"rarity"),c.Byte(4)),library.targets[cond.left]+test13.text);
     if(cond.kind is "p18_self" or "p18_other")
      return (c.Math(cond.kind=="p18_self"?"EqualEqual_IntInt":"NotEqual_IntInt",c.ValueOn(obj,"cardID"),c.Member("cardID")),library.targets[cond.left]+test13.text);
     if(cond.kind is "p18_left" or "p18_right" or "p18_edge" or "p18_only" or "p18_middle"){
@@ -751,6 +806,29 @@ string Emit(string callback){
   var output=c.Out(c.Local(fn,"shouldHighlight"));flow.Add(c.SetBool(output,Flag(false)));
   var gate=Test(light15.test,1);flow.Add(c.SetBool(output,gate.code));flow.Finish();c.ReplaceFunction(fn,flow);return "";
  }
+ if(callback=="OnOtherCardDealDamageAddDamageAfterCalc"){
+  subject=c.Local(fn,"cardDealingDamage");other=c.Local(fn,"toCard");
+  var addPost=c.Out(c.Local(fn,"damageToAdd"));
+  flow.Add(c.Set(addPost,Int(0)),c.SetBool(c.Out(c.Local(fn,"stopAdding")),Flag(false)));
+  flow.Unless(c.Local(fn,"isRedirected"),"return");
+  var onPost=Temp15("Bool");flow.Add(c.Native("IsLocatedOnBoard",onPost));flow.Unless(onPost,"return");
+  checkExit13="return";
+  if(afterAdjust3.test!=null)flow.Unless(Test(afterAdjust3.test,1).code,"return");
+  var post=Number14(afterAdjust3.num14,"return");flow.Add(c.Set(addPost,post.value));
+  flow.Finish();c.ReplaceFunction(fn,flow);return "";
+ }
+ if(callback==capFn&&adjust3!=null){
+  subject=c.Local(fn,"cardDealingDamage");other=c.Local(fn,"toCard");
+  var add3=c.Out(c.Local(fn,"damageToAdd"));var late3=c.Out(c.Local(fn,"reRunAtEnd"));
+  flow.Add(c.Set(add3,Int(0)),c.SetBool(late3,Flag(false)));
+  var board3=Temp15("Bool");flow.Add(c.Native("IsLocatedOnBoard",board3));flow.Unless(board3,"return");
+  flow.Unless(c.Math("Not_PreBool",c.Member("isSuppressed")),"return");
+  checkExit13="return";
+  if(adjust3.test!=null)flow.Unless(Test(adjust3.test,1).code,"return");
+  var value3=Number14(adjust3.num14,"return");
+  flow.Add(c.Set(add3,value3.value),c.SetBool(late3,Flag(adjust3.right=="late")));
+  flow.Finish();c.ReplaceFunction(fn,flow);return "";
+ }
  if(callback==powerFn&&modifier14!=null){
   subject=c.Local(fn,"toCard");var outgoing=c.Out(c.Local(fn,"newDamage"));
   flow.Add(c.Set(outgoing,c.Local(fn,"damage")));
@@ -761,7 +839,7 @@ string Emit(string callback){
   modifierText14+="自身造成的伤害改为"+m.title+"。";
   flow.Finish();c.ReplaceFunction(fn,flow);return "";
  }
- void TriggerCounter(){
+ void TriggerCounter(bool cancelOrder){
   if(!counter||gifted)return;
   var can=c.Variable("CanCounter"+(++i),"Bool",fn);
   var used=c.Variable("UsedCounter"+(++i),"Bool",fn);
@@ -774,10 +852,11 @@ string Emit(string callback){
   if(callback is "OnOtherCardDestroyed" or "OnOtherCardReceiveDamage")flow.Unless(c.Valid(other),"return");
   flow.Add(c.Native("ShouldGotchaTrigger",trigger17??new EX_NoObject(),can));
   flow.Unless(can,"return");
-  flow.Add(c.CardFunctions("GotchaTriggered",c.Self(),callback is "OnOtherCardDestroyed" or "OnOtherCardReceiveDamage"?c.ValueOn(other,"cardID"):trigger17==null?id:c.ValueOn(trigger17,"cardID"),Flag(false),Flag(false),used));
+  flow.Add(c.CardFunctions("GotchaTriggered",c.Self(),callback is "OnOtherCardDestroyed" or "OnOtherCardReceiveDamage"?c.ValueOn(other,"cardID"):trigger17==null?id:c.ValueOn(trigger17,"cardID"),Flag(cancelOrder),Flag(false),used));
  }
+ bool OnlyCombat3(Condition t)=>t?.kind=="ks3_combat"||t?.kind=="and"&&(OnlyCombat3(t.a)||OnlyCombat3(t.b));
  string Sequence(Block[] seq,bool nested=false){
-  if(!nested)TriggerCounter();
+  if(!nested)TriggerCounter(seq.Any(x=>x.op=="cancel3"));
   if(seq.Length>12)throw new InvalidDataException("每段最多12块");
   var phrases=new List<string>();
   EX_LocalVariable spawned=null;
@@ -792,7 +871,7 @@ string Emit(string callback){
    position23++;
    var o=catalog.ops[a.op];
    if(gate15!=null&&gate15.right!="unit"&&a.target=="picked"&&a.op is not ("hitUnit" or "defense" or "minusHp" or "setHp" or "full" or "save14" or "bind" or "adj15" or "adj14" or "pin" or "area15_hit" or "splash16"))throw new InvalidDataException("允许总部时请选择伤害、防御、修复或记录动作");
-   if(callback=="OnCardDealDamage"&&o.fn is "DamageCard" or "DamageMultipleCards")throw new InvalidDataException("自身造成伤害时不能反复造成伤害");
+   if(callback=="OnCardDealDamage"&&o.fn is ("DamageCard" or "DamageMultipleCards")&&!(a.op=="damageSelf"&&!nested&&rules.Any(r=>ReferenceEquals(r.actions,seq)&&OnlyCombat3(r.test))))throw new InvalidDataException("自身造成伤害时不能反复造成伤害");
    if((callback=="OnDeckShuffled"&&a.op=="shuffleDeck")||
       (callback=="OnAfterDeckChanged"&&(a.op is "draw" or "enemyDraw" or "shuffle" or "mill" or "millQuiet" or "topDeck" or "stealDeck" or "returnDeck" or "take"||a.op=="ref"&&a.zone=="deck"))||
       (callback=="OnAfterChangeAttack"&&a.target=="self"&&a.op is "attack" or "minusAtk" or "setAtk" or "temp" or "swapAtkHp" or "swapAtkOp")||
@@ -1223,7 +1302,11 @@ string Emit(string callback){
       if(!adj)c.Filter10(a,flow,fn,x,skip,label14+"Filter");
       item=x;
       if(a.test!=null){
-       checkExit13=skip;var test=Test(a.test,1);checkExit13=oldExit;flow.Unless(test.code,skip);words="且"+test.words;
+       var priorStatic=staticPoolItem;
+       if(zone is "pool24" or "elite24")staticPoolItem=x;
+       checkExit13=skip;var test=Test(a.test,1);checkExit13=oldExit;
+       staticPoolItem=priorStatic;
+       flow.Unless(test.code,skip);words="且"+test.words;
       }
       if(each){inside=Sequence(a.children,true);return;}
       if(count){
@@ -1369,6 +1452,20 @@ string Emit(string callback){
      desc=Sequence(a.children,true);
     }
     flow.Label(end,new EX_Nothing());phrases.Add(Describe(a)+"【"+desc+"】");level--;continue;
+   }
+   if(a.op is "echo3" or "block3"){
+    if(callback!=o.fn)throw new InvalidDataException("动作时机不匹配");
+    if(a.op=="echo3")flow.Add(c.Set(c.Out(c.Local(fn,"TriggerMultiple")),Int(1)));
+    else flow.Add(c.SetBool(c.Out(c.Local(fn,"blocked")),Flag(true)));
+    phrases.Add(o.text);continue;
+   }
+   if(a.op=="cancel3"){
+    if(nested||!counter||callback!="OnOtherCardPlayedFromHand")throw new InvalidDataException("反制指令仅可用于反制牌出牌监听的外层");
+    phrases.Add(o.text);continue;
+   }
+   if(a.op=="interrupt3"){
+    if(callback!="OnOtherCardAttacks")throw new InvalidDataException("中断交战仅用于单位攻击时");
+    flow.Add(c.SetBool(c.Out(c.Local(fn,"AttackedAndStopped")),Flag(true)));phrases.Add(o.text);continue;
    }
    if(a.op is "stopAttack17" or "fallenAttack17" or "cancelDeploy17"){
     if(callback!=o.fn)throw new InvalidDataException("此动作只能连接到"+library.events[o.fn].text);
@@ -1759,7 +1856,9 @@ string Emit(string callback){
   return s.Contains('@')?s.Replace("@","「"+plans[a.n].title+"」"):s.Replace("#",string.IsNullOrEmpty(a.amount)?a.n.ToString():"【"+(a.amount=="expr14"?"〔算式〕":a.amount=="calc"?"计算结果":catalog.metrics[a.amount].text)+"】");
  }
  if(rules.Length>0||death&&grants.Count>0||gifts.Any(x=>x.trigger==callback)){
-  if(!string.IsNullOrEmpty(ev.obj)){
+  // Keep old discard callbacks byte-identical when no rule needs the discarder.
+  bool needSource3=callback!="OnSuccesfulDiscard"||JsonSerializer.Serialize(rules).Contains(":\"event\"");
+  if(needSource3&&!string.IsNullOrEmpty(ev.obj)){
    if(ev.obj.EndsWith("ID")){
     var obj=c.Variable("EventSubject","Object",fn);
     flow.Add(c.CardFunctions("GetCardFromID",c.Local(fn,ev.obj),obj));subject=obj;
@@ -1885,6 +1984,7 @@ if(gate15!=null){Emit("CanPlayFromHand");c.RegisterScriptImports("CanPlayFromHan
 if(light15!=null){Emit("ShouldHighlightInHand");c.RegisterScriptImports("ShouldHighlightInHand");}
 var description=string.Concat(callbacks.Select(Emit));
 if(price!=null)description+="友方"+(price.zone=="both"?"手牌和牌库":price.zone=="deck"?"牌库":"手牌")+"中的"+FilterText(price)+"费用"+price.n.ToString("+0;-0")+"。";
+if(adjust3!=null)description+="结算伤害增减。";
 if(limit!=null)description+="友方"+FilterText(limit)+"受到的对战伤害最多为"+limit.n+"。";
 if(modifier14!=null)description+=modifierText14;
 if(power!=null)description+="指挥点槽不超过"+power.threshold+"时，自身造成"+power.n+"倍伤害。";
@@ -1923,6 +2023,26 @@ for(int i=0;i<asset.GetNameMapIndexList().Count;i++){
  if(!orig.Contains(old))continue;
  var changed=orig.Contains("t_"+old+"_56c21821044d")?(orig.StartsWith("/")?artPath:art):orig.Replace(old,fresh);
  asset.SetNameReference(i,new FString(changed));
+}
+// The common template stores attack as a soft class path and destruction as a
+// Niagara import. Keep both pairs of FName indices stable for the cooked CDO.
+if(unit && spec.kind!="infantry"){
+ var (attack,explosion)=spec.kind switch{
+  "tank"=>("Tanks/BP_AttackTank","Armour"),
+  "artillery"=>("BP_AttackArtillery","Armour"),
+  "fighter"=>("BP_AttackFighter","Aircraft"),
+  "bomber"=>("BP_AttackBomber","Aircraft"),
+  _=>throw new InvalidDataException("未知单位动画类型")
+ };
+ void ReplaceVisualName(string from,string to){
+  var names=asset.GetNameMapIndexList();
+  int index=Enumerable.Range(0,names.Count).Single(i=>names[i].ToString()==from);
+  asset.SetNameReference(index,new FString(to));
+ }
+ ReplaceVisualName("/Game/Blueprints/Effects/Infantry/BP_AttackInfantry","/Game/Blueprints/Effects/"+attack);
+ ReplaceVisualName("BP_AttackInfantry_C",attack.Split('/').Last()+"_C");
+ ReplaceVisualName("/Game/Effects/Niagara/NS_ExplosionInfantryM","/Game/Effects/Niagara/NS_Explosion"+explosion+"M");
+ ReplaceVisualName("NS_ExplosionInfantryM","NS_Explosion"+explosion+"M");
 }
 asset.FolderName=new FString("/Game/Blueprints/Cards/Japan/CovertOp/units/"+fresh);
 c.RegisterScriptImports(callbacks);

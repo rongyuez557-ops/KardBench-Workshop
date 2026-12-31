@@ -12,6 +12,12 @@
 
 [跟着操作截图做第一张牌](docs/guide.md#first) · [挑战三道积木拼图](docs/puzzles.md) · [开发文档](docs/developer.md)
 
+## main 分支更新
+
+点击画布上方的「造卡脚本」，可导入 KardScript、试编译、应用到积木画布，也可恢复应用前的画布。脚本库收录 421 条卡牌记录，其中 52 条标注「主要效果」，22 条「老兵单面」，10 条「差异待核」，337 条「暂无脚本」。试编译通过只表示生成了卡牌文件，实战效果仍需验证。
+
+本次还修复了静态卡池的山地筛选，并按单位类型设置攻击与摧毁动画。旧模组需要重新导出。请按 [Windows 构建说明](docs/build.md) 获取这些更新，下方 beta.1 成品仍是旧版。
+
 **[下载 Windows x64 内测版（含 KMod Studio）](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/download/v1.0.0-beta.1/KardBench-Workshop-Windows-x64.zip)** · [发行页面](https://github.com/rongyuez557-ops/KardBench-Workshop/releases/tag/v1.0.0-beta.1)
 
 玩家请下载上方 ZIP。GitHub 自动生成的 Source code 压缩包不含可运行程序。

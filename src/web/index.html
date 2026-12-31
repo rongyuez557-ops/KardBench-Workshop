@@ -9,7 +9,7 @@
 <button onclick="fetch('/folder',{method:'POST',headers:{'X-Factory':'17'}})">打开目录</button></header>
 <main>
 <div class="left"><input id="query" type="search" placeholder="搜积木或牌名" autocomplete="off"><button id="samples19" style="background:#14695c;color:white;margin:6px 0">拆解示例</button><nav id="nav"></nav><button onclick="guide.showModal()" id="help">？ 使用方法</button></div>
-<div id="center"><div id="bar"><button title="撤销 Ctrl+Z" onclick="ws.undo(false)">↶</button><button title="重做" onclick="ws.undo(true)">↷</button>
+<div id="center"><div id="bar"><button title="撤销 Ctrl+Z" onclick="ws.undo(false)">↶</button><button title="重做" onclick="ws.undo(true)">↷</button><button id="ksOpen" class="green" type="button" disabled>造卡脚本</button>
 <button onclick="copy12(ws)">存入背包</button><button onclick="paste12(ws)">取出积木</button><button onclick="ws.cleanUp()">整理积木</button><button onclick="ws.zoomToFit()">全部可见</button><i></i><span id="summary"></span></div>
 <div id="space"></div>
 <div id="foot"><span id="notice">正在载入…</span></div></div>
@@ -176,4 +176,5 @@ remove.onclick=async()=>{
 </script>
 
 
+<link rel="stylesheet" href="/ks.css"><script src="/kardscript.js"></script><script src="/ks3lib.js"></script><script src="/ks-ui.js"></script>
 </html>

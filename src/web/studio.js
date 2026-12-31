@@ -59,9 +59,9 @@ function identity(c){
  $('stats').classList.toggle('single',!unit);
  $('stats').classList.toggle('unit',unit);
 }
-const flags16=['p17_extraDraw','p17_startDraw','p16_combat','p16_counter','p16_redirect','p16_attack','p16_fallen','p16_fight','p16_together'];
+const flags16=['ks3_combat','ks3_death','p17_extraDraw','p17_startDraw','p16_combat','p16_counter','p16_redirect','p16_attack','p16_fallen','p16_fight','p16_together'];
 function verifyFlag16(t,key){
- if(flags16.includes(t.kind)&&lookup13[t.kind].fn!==(ev[key]?.fn||key))fail('请在对应事件内读取「'+predNames[t.kind]+'」。')
+ if(flags16.includes(t.kind)&&!(t.kind==="p16_redirect"&&key==="OnCardDealDamage")&&lookup13[t.kind].fn!==(ev[key]?.fn||key))fail('请在对应事件内读取「'+predNames[t.kind]+'」。')
 }
 const pairTypes16={unit:'单位',ground:'陆军',air:'空军',infantry:'步兵',tank:'坦克',artillery:'火炮',fighter:'战斗机',bomber:'轰炸机'};
 const who12={item:'遍历中的当前牌',saved:'记录对象',picked:'指定单位',self:'自身',event:'事件对象',other:'关联对象'},pred12={onBoard:'在场上',inHand:'在手中',inDeck:'在牌库',isUnit:'是单位',friendly:'属于我方'};
@@ -312,7 +312,7 @@ function organize20(){
  event('部署、亡计与回合','OnPlayedFromHand/OnDestroyed/OnStartOfTurn OnBeforeStartOfTurn/OnEndOfTurn/OnStartOfGame');
  event('自身战斗与进退','OnAfterAttack OnBeforeAttack OnAttackStopped/OnCardDealDamage OnReceiveDamage OnSurvivedCombat/OnEnterPlay OnLeaveBoardOrOwner OnAfterLeaveBoard OnBeforeDestroyed OnAfterDestroyed/OnMoveToFrontline OnMoveFromFrontline OnCardLocationMoved OnOperationKreditsSpent');
  event('自身状态与手牌','OnAfterChangeAttack OnAfterGainDefense OnAfterDefenseIsSet OnFullyRepaired/OnSuppressed OnBecomingVeteran OnGainMobilize OnLoseMobilize OnCardReset/OnPincerEffectApplied OnPincerEffectReceived OnPincerEffectRemoved/OnCardDrawnFromDeck OnCardSpawnedInHand OnAfterCardMovedToDeckFromHand OnSuccesfulDiscard OnCardRevealed');
- event('双方单位与前线','OnOtherCardEnterPlay enter16_1 enter16_2 enter16_3 enter16_4 enter16_5 enter16_6/OnBeforeOtherCardDeploymentTrigger/OnOtherCardDestroyed/OnBeforeOtherCardDestroyed combatDeath16 fightDeath16 OnOtherCardLeaveBoardOrOwner OnAfterOtherCardLeaveBoardOrOwner/OnFrontlineOwnershipChange/OnOtherCardMoveToFrontline/OnOtherCardMoveFromFrontline OnOtherCardLocationMoved OnOtherCardOperationKreditsSpent');
+ event('双方单位与前线','OnBeforeUnitsFight OnOtherCardConverted OnDestructionEffectTriggered OnOtherCardRetreat BlockCardFromBeingPlayedFromHand/OnOtherCardEnterPlay enter16_1 enter16_2 enter16_3 enter16_4 enter16_5 enter16_6/OnBeforeOtherCardDeploymentTrigger/OnOtherCardDestroyed/OnBeforeOtherCardDestroyed combatDeath16 fightDeath16 OnOtherCardLeaveBoardOrOwner OnAfterOtherCardLeaveBoardOrOwner/OnFrontlineOwnershipChange/OnOtherCardMoveToFrontline/OnOtherCardMoveFromFrontline OnOtherCardLocationMoved OnOtherCardOperationKreditsSpent');
  event('攻击、伤害与总部','OnAfterExtraKreditSlotGain loseSlot25/OnOtherCardAttacks/OnAfterOtherCardAttacks/OnBeforeOtherCardAttacks OnOtherCardSurvivedCombat/OnOtherCardReceiveDamage OnOtherCardDealDamage combatDeal16 attackHit16/hqHit16/hqGain16 hqSet16');
  event('属性与状态','OnAfterOtherCardChangeAttack OnAfterOtherCardGainDefense OnAfterOtherCardDefenseIsSet OnOtherCardFullyRepaired/OnOtherUnitPinned OnOtherUnitUnpinned OnOtherCardSuppressed OnAfterOtherCardSuppressed/OnOtherCardAbilitiesChanged OnOtherCardBecomingVeteran OnOtherCardLoseSmokescreen OnOtherCardRevealed');
  event('抽牌、出牌与特殊触发','OnOtherCardDrawnFromDeck/OnOtherCardPlayedFromHand/OnBeforeOtherCardPlayedFromHand edgePlay16 leftPlay16 rightPlay16/OnOtherCardDiscarded OnOtherCardSpawnedInHand OnAfterOtherCardMovedFromHandToDeck/OnDeckShuffled OnAfterDeckChanged/OnOtherCardDeveloped OnOtherCardForecasted OnOtherCovertCardPlayedFromHand OnOtherCovertCardSpawned/OnCounterMeasureTriggered OnIntelTriggered');
@@ -321,9 +321,9 @@ function organize20(){
  pred('回合与资源','turn/front/pay/once/fallen');
  pred('对象与位置','onBoard inHand inDeck/p15_front p15_support/friendly p14_allyUnit p14_enemyUnit/p14_valid p18_self p18_other/p14_same p14_sameSide p14_sameNation p14_sameName/p16_isA p16_isB p16_neither/p16_full p16_room/p15_exists p15_none');
  pred('类型与身份','isUnit is13_ground is13_air is13_tank is13_infantry is13_arty is13_fighter is13_bomber is13_order is13_counter is13_hq/p14_faction/p14_name/p17_original p17_outside p17_even p17_odd/is13_exile is13_weather is13_covert p14_reserve/p14_topNavy');
- pred('属性与状态','p14_atk p14_hp p14_cost p14_op/is13_damaged is13_pinned is13_veteran is13_promote p14_buff/is13_guard is13_blitz is13_ambush is13_smoke is13_shock is13_alpine is13_death/is13_noPin is13_noSuppress is13_noRetreat/'+Object.keys(predNames).filter(k=>k.startsWith('tag14_')).join(' ')+'/p15_tag0 p15_tag3 p15_tag5 p15_tag6 p15_tag7 p15_tag8 p15_tag9/from14_trigger from14_destruction from14_passive from14_targetAbility');
+ pred('属性与状态','ks3_targets ks3_death ks3_combat/ks3_mobilized ks3_seen ks3_suppressed ks3_salvaged ks3_elite ks3_bond/p14_atk p14_hp p14_cost p14_op/is13_damaged is13_pinned is13_veteran is13_promote p14_buff/is13_guard is13_blitz is13_ambush is13_smoke is13_shock is13_alpine is13_death/is13_noPin is13_noSuppress is13_noRetreat/'+Object.keys(predNames).filter(k=>k.startsWith('tag14_')).join(' ')+'/p15_tag0 p15_tag3 p15_tag5 p15_tag6 p15_tag7 p15_tag8 p15_tag9/from14_trigger from14_destruction from14_passive from14_targetAbility');
  pred('手牌位置与抽牌','leftEdge rightEdge/p16_edge p16_left p16_right/p18_edge p18_left p18_right p18_only p18_middle/p17_extraDraw p17_startDraw');
- pred('伤害与消灭','p16_combat p16_counter p16_redirect p16_attack/p16_fallen p16_fight p16_together/p14_fromAttack p14_fromFight/p14_damage/p14_result');
+ pred('伤害与消灭','p16_combat p16_counter p16_redirect p16_attack/p16_fallen p16_fight p16_together/p14_retaliation p14_fromAttack p14_fromFight/p14_damage/p14_result');
  const act=(cat,group,lines)=>row(cat,group,'a_',lines);
  act('流程循环','执行顺序','chance13/roll13/later/endTurn/log15 logSelf15');
  act('流程循环','重复与退出','repeat13/repeatBy14/while19 until19/break15 skip15');
@@ -334,9 +334,9 @@ function organize20(){
  act('单位属性','形态与状态','veteran/tank/convert13/upgrade/phase/intel/countdown/decrement/ready');
  act('战斗伤害','伤害与交战','hitUnit/kill/full/lethal16/hitHQ16/duel/fightSpawn');
  act('战斗伤害','控制与移动','pin/unpin/extendPin/suppress/front/retreat/removeBoard/salvageUnit/takeControl/swap16_location swap16_all swap16_atk swap16_hp swap16_op swap16_cost');
- act('战斗伤害','阻止与反制','stopAttack17/cancelDeploy17/fallenAttack17');
+ act('战斗伤害','阻止与反制','echo3 block3/interrupt3 cancel3/stopAttack17/cancelDeploy17/fallenAttack17');
  act('范围光环','范围效果 · 可插条件','area15_hit/area15_kill area15_suppress area15_retreat area15_remove area15_salvage/area15_hp area15_loss/area15_convert/area15_countKill17/splash16/split16/fall16');
- row('范围光环','持续规则 · 单独放置','','e_Aura/e_Price/e_Limit/e_Power/e_Modify14');
+ row('范围光环','持续规则 · 单独放置','','e_Aura/e_Price/e_Limit/e_Power/e_Modify14/e_OnOtherCardDealDamageAddDamage/e_OnOtherCardDealDamageAddDamageAfterCalc');
  act('范围光环','按国家、类型和费用筛选','batchHit batchHp batchMinusHp/batchKill batchSuppress batchRetreat batchSalvage batchRemove/batchConvert');
  const keys=re=>Object.keys(ops).filter(k=>re.test(k)).join(' ');
  act('词条能力','战斗词条',keys(/^Give(?!Random)/)+'/GiveRandomCombatKeyword/'+keys(/^Remove/)+'/silent15_ambush/addTag17 dropTag17');
@@ -353,7 +353,7 @@ function organize20(){
  act('总部资源','回合限制',keys(/^lock15_/)+'/unlock15');
  row('算式','数值与运算','n_','literal14/plus14 minus14 times14 div14 mod14 low14 high14/metric14/stat14/baseCost14/n17_keywords/n15_count/result14');
  act('算式','计算并执行','math14/calc');
- row('算式','事件与双目标','n_','eventDamage14/n16_damage n16_delta n16_gained/n16_A/n16_B');
+ row('算式','事件与双目标','n_','eventDamage14 ks3_spent/ks3_armor n16_damage n16_delta n16_gained/n16_A/n16_B');
  row('变量记忆','临时变量 · 当前事件','','a_set19 a_add19/n_n19_var');
  row('变量记忆','跨事件数字与标记','','a_write14 a_add14/a_replace15 a_inc15/a_read14/n_mem14/p_p14_memory/p_p15_set/a_flag14/a_toggle15/n_n19_flag/p_p14_mark/p_p15_marked');
  row('变量记忆','对象与清除','','a_bind/a_store19/a_resolve19/n_n19_id/p_p15_recorded/p_p15_isSaved/a_forget14/a_erase15/a_reset19');

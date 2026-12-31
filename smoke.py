@@ -43,6 +43,9 @@ def test(app):
                 raise RuntimeError("未找到独立测试进程")
             state = request(base, "/state")
             assert len(state["cards"]) == 26
+            check = request(base, "/script/check", {"index": 0, "card": state["cards"][0]})
+            assert check["ok"]
+            assert request(base, "/state")["cards"] == state["cards"]
             job = request(base, "/build", {k: state[k] for k in ("cards", "layout")})
             for _ in range(240):
                 if not job["busy"]:

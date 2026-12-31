@@ -1,7 +1,7 @@
 let originals,official,Asset13;
 const zoneNames={support:'支援阵线',front:'前线',board:'战场',hand:'手牌',deck:'牌库',both:'手牌和牌库'},teams10={ally:'友方',enemy:'敌方'},filter10={unit:'单位',air:'空军',infantry:'步兵',tank:'坦克',fighter:'战斗机',bomber:'轰炸机',artillery:'火炮',all:'全部卡牌',order:'指令',weather:'天气牌'},when10={OnEndOfTurn:'次回合结束',OnStartOfTurn:'次回合开始'};
-const roots10={Modify14:'damageFormula14',Price:'price',Limit:'limit',Power:'power'},internal10=['OnOtherCardDealDamageAddDamage','OnCardDealDamage_ModifyDamageDealt','OnOtherCardReset'];
-const response17=['stopAttack17','cancelDeploy17','fallenAttack17'];
+const roots10={OnOtherCardDealDamageAddDamageAfterCalc:'afterAdjust3',OnOtherCardDealDamageAddDamage:'adjust3',Modify14:'damageFormula14',Price:'price',Limit:'limit',Power:'power'},internal10=['OnOtherCardDealDamageAddDamage','OnCardDealDamage_ModifyDamageDealt','OnOtherCardReset'];
+const response17=['echo3','block3','interrupt3','cancel3','stopAttack17','cancelDeploy17','fallenAttack17'];
 const seeks17=['seek17_random','seek17_top','seek17_bottom'],deckActs17=['remove17','discard17','deploy17'];
 const tutors17=[...seeks17,'tutor17_random','tutor17_top','tutor17_bottom','tutor17_min','tutor17_max'];
 const nested10=['resolve19','while19','until19','area15_countKill17',...tutors17,'lethal16','pair16','spend16',...loops15,...nest14,'if13','chance13','roll13','repeat13','scan','calc','bind','phase','upgrade','later'];
@@ -61,7 +61,15 @@ function build10(){
  }
  for(const [e,k] of Object.entries(roots10))register('e_'+e,k==='damageFormula14'?'算式':'蓝图',ops[k].text+' 光环 伤害结算',function(){
   this.hat='cap';
-  if(k==='damageFormula14'){
+  if(k==='afterAdjust3'){
+   row(this).appendField('重定向后伤害调整 · 事件对象为来源，关联对象为目标');
+   this.appendValueInput('TEST').setCheck('Boolean').appendField('如果（可空）');
+   this.appendValueInput('NUM14').setCheck('Number').appendField('增加（可负）')
+  }else if(k==='adjust3'){
+   row(this).appendField('伤害增减 · 事件对象为来源，关联对象为目标').appendField(dd({normal:'常规',late:'末尾复算'}),'RIGHT');
+   this.appendValueInput('TEST').setCheck('Boolean').appendField('如果（可空）');
+   this.appendValueInput('NUM14').setCheck('Number').appendField('增加（可负）')
+  }else if(k==='damageFormula14'){
    row(this).appendField('改写自身伤害 · 事件对象是受伤目标');
    this.appendValueInput('TEST').setCheck('Boolean').appendField('如果（可空）');
    this.appendValueInput('NUM14').setCheck('Number').appendField('伤害改为');
@@ -171,7 +179,7 @@ function build10(){
  }
 }
 const props10={SLOT:"slot",N:'n',LEFT:'left',RIGHT:'right',REL:'relation',TARGET:'target',ZONE:'zone',ASSET:'asset',FILTER:'filter',NATION:'nation',THRESHOLD:'threshold',TRIGGER:'trigger'};
-function fill10(b,a){if(a.op==='price'&&a.test)b.getInput('TEST').connection.connect(createTest(a.test).outputConnection);if(a.op==='damageFormula14'){if(a.test)b.getInput('TEST').connection.connect(createTest(a.test).outputConnection);loadMath14(b,a.num14)}for(const [k,v] of Object.entries(props10))put(b,k,a[v])}
+function fill10(b,a){if(a.op==='price'&&a.test)b.getInput('TEST').connection.connect(createTest(a.test).outputConnection);if(['adjust3','afterAdjust3'].includes(a.op)){if(a.test)b.getInput('TEST').connection.connect(createTest(a.test).outputConnection);loadMath14(b,a.num14)}if(a.op==='damageFormula14'){if(a.test)b.getInput('TEST').connection.connect(createTest(a.test).outputConnection);loadMath14(b,a.num14)}for(const [k,v] of Object.entries(props10))put(b,k,a[v])}
 function read10(b,op,key,depth){
  let a={op,n:1};
  for(const [k,v] of Object.entries(props10))if(b.getField(k))a[v]=['N','THRESHOLD'].includes(k)?+field(b,k):field(b,k);
@@ -183,7 +191,7 @@ function read10(b,op,key,depth){
  }
  if(op==='copies14'&&!official[a.asset])fail('请选择要洗入的官方卡牌。');
  if(op==='repeatBy14'&&depth)fail('动态重复只能放在事件外层。');
- if([...params15,'damageFormula14','math14','copies14','repeatBy14'].includes(op))a.num14=readNumber14(b.getInputTargetBlock('NUM14'));
+ if([...params15,'afterAdjust3','adjust3','damageFormula14','math14','copies14','repeatBy14'].includes(op))a.num14=readNumber14(b.getInputTargetBlock('NUM14'));
  if(nested10.includes(op)){
   if(depth>=5)fail('最多嵌套五层。');
   a.children=readChain(b.getInputTargetBlock('CHILD'),key,depth+1);
@@ -194,7 +202,7 @@ function read10(b,op,key,depth){
  if(op==='store19'&&!a.left)fail('请指定对象引用来源。');
  if(op==='light15'&&!b.getInputTargetBlock('TEST'))fail('请给手牌高亮插入条件。');
  if(b.getInput('TEST')&&b.getInputTargetBlock('TEST'))a.test=readTest(b.getInputTargetBlock('TEST'),1);
- if(op==='damageFormula14')validate10([a],key);
+ if(op==='afterAdjust3'||op==='adjust3'||op==='damageFormula14')validate10([a],key);
  if(op==='if13'){a.test=readTest(b.getInputTargetBlock('TEST'),1);a.alternate=readChain(b.getInputTargetBlock('ALT'),key,depth+1)}
  if(op==='roll13'&&a.threshold>a.n)fail('随机数下限不能大于上限。');
  if(op==='repeat13'&&depth)fail('重复执行请直接放在事件或如果下面。');
@@ -223,7 +231,7 @@ function validate10(stack,key,scope={}){
    const filtering=a.op==='price'||a.op==='selectHand'||a.op==='aura'||tutors17.includes(a.op)||a.op==='splash16'||a.op.startsWith('area15_')||loops15.includes(a.op)||areas14.includes(a.op)||a.op==='adj14';
    const check=t=>{if(!t)return;verifyFlag16(t,key);if(['p15_exists','p15_none'].includes(t.kind))return;const q14=filtering?{...scope,zone:'board',list15:loops15.includes(a.op)||scope.list15}:scope;checkNumber14(t.x,key,q14);checkNumber14(t.y,key,q14);
     if(t.kind==='p14_result'&&!scope.calc)fail('请在计算、统计、随机整数或读取数字中比较计算结果。');
-    if(['p14_fromAttack','p14_fromFight'].includes(t.kind)&&key!=='Modify14')fail('伤害来源请放在改写自身伤害中。');
+    if(['p14_fromAttack','p14_fromFight','p14_retaliation'].includes(t.kind)&&key!=='Modify14'&&key!=='OnOtherCardDealDamageAddDamage')fail('伤害来源请放在改写自身伤害中。');
     if(t.kind==='p14_damage'&&key!=='OnCardDealDamage'&&key!=='Modify14')fail('请在自身造成伤害时比较本次伤害。');
     if(who12[t.right])check({left:t.right});
     if(t.left==='item'&&!filtering&&!scope.zone||t.left==='saved'&&!scope.saved)fail('请将此条件放入遍历或记录积木内。');
@@ -278,6 +286,8 @@ function words10(a,key){
  }
  if(ops[a.op].group15&&(!a.op.endsWith('15')||a.op==='unlock15'))return areaWords15(a);
  if(a.op.endsWith('15'))return words15(a,key);
+ if(a.op==='afterAdjust3')return (a.test?'若'+predicate(a.test)+'，':'')+'重定向后伤害增加 '+numberText14(a.num14);
+ if(a.op==='adjust3')return (a.test?'若'+predicate(a.test)+'，':'')+'伤害增加 '+numberText14(a.num14)+(a.right==='late'?'（末尾复算）':'');
  if(a.op==='damageFormula14')return (a.test?'若'+predicate(a.test)+'，':'')+'改为'+numberText14(a.num14)+'点伤害';
  if(a.op.endsWith('14'))return words14(a,key);
  let t=ops[a.op].text;

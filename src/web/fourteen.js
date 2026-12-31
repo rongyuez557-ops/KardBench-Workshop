@@ -4,7 +4,7 @@ const areas14=['sum14','sample14','sampleKill14','each14','random14','first14','
 const nest14=['math14','hand14','deck14','repeatBy14',...areas14.filter(k=>k!=='sampleKill14'),'adj14','recall14','read14'];
 const stat14=['p14_atk','p14_hp','p14_op','p14_cost','p14_memory'];
 function condition14(b,k,v){
- if(['p14_fromAttack','p14_fromFight'].includes(k)){b.appendDummyInput().appendField(v);return}
+ if(['p14_fromAttack','p14_fromFight','p14_retaliation'].includes(k)){b.appendDummyInput().appendField(v);return}
  if(k==='p14_math')return mathTest14(b);
  const r=b.appendDummyInput();
  if(['p14_result','p14_damage'].includes(k)){r.appendField(v).appendField(dd(cmp14),'OP').appendField(new B.FieldNumber(1,0,999,1),'N');return}
@@ -22,7 +22,7 @@ function condition14(b,k,v){
  }
 }
 function describe14(t){
- if(['p14_fromAttack','p14_fromFight'].includes(t.kind))return predNames[t.kind];
+ if(['p14_fromAttack','p14_fromFight','p14_retaliation'].includes(t.kind))return predNames[t.kind];
  if(t.kind==='p14_name')return who12[t.left]+'是「'+official[t.right]?.title+'」';
  if(['p14_result','p14_damage'].includes(t.kind))return predNames[t.kind]+cmp14[t.op]+t.n;
  let s=(who12[t.left]||team[t.left])+predNames[t.kind]+(t.slot||'');

@@ -18,7 +18,7 @@ function defineNumbers14(){
   if(k==='n15_size')row.appendField('列表').appendField(dd(slots14),'SLOT').appendField('长度');
   else if(k==='literal14')row.appendField(new B.FieldNumber(1,0,999,1),'N');
   else if(k==='metric14')row.appendField(dd(metrics),'METRIC');
-  else if(k==='baseCost14'||k==='n17_keywords'){row.appendField(dd(who12),'ROLE').appendField(o.text);put(this,'ROLE','self')}
+  else if(k==='baseCost14'||k==='n17_keywords'||k==='ks3_armor'){row.appendField(dd(who12),'ROLE').appendField(o.text);put(this,'ROLE','self')}
   else if(k==='stat14'){
    row.appendField(dd(who12),'ROLE').appendField(dd(attrs14),'ATTR');put(this,'ROLE','self')
   }else if(k==='mem14'){
@@ -49,7 +49,7 @@ function numberText14(x){
  if(x.kind==='n15_size')return '列表'+x.slot+'长度';
  if(x.kind==='literal14')return String(x.n);
  if(x.kind==='metric14')return metrics[x.metric].text;
- if(x.kind==='baseCost14'||x.kind==='n17_keywords')return who12[x.role]+o.text;
+ if(x.kind==='baseCost14'||x.kind==='n17_keywords'||x.kind==='ks3_armor')return who12[x.role]+o.text;
  if(x.kind==='stat14')return who12[x.role]+attrs14[x.attr];
  if(x.kind==='mem14')return who12[x.role]+'记录的数字 '+x.slot;
  return o.text
@@ -57,7 +57,7 @@ function numberText14(x){
 function checkNumber14(x,key,scope={}){
  if(!x)return;
  const cb16=ev[key]?.fn||key;
- const need16={n16_A:['OnPlayedFromHand'],n16_B:['OnPlayedFromHand'],n16_damage:['OnReceiveDamage','OnCardDealDamage','OnOtherCardReceiveDamage','OnOtherCardDealDamage'],n16_delta:['OnAfterOtherCardChangeAttack'],n16_gained:['OnAfterGainDefense','OnAfterOtherCardGainDefense']};
+ const need16={ks3_spent:['OnOtherCardOperationKreditsSpent','OnOperationKreditsSpent','OnAfterOtherCardAttacks','OnAfterAttack','OnMoveToFrontline','OnOtherCardMoveToFrontline'],n16_A:['OnPlayedFromHand'],n16_B:['OnPlayedFromHand'],n16_damage:['OnOtherCardDealDamageAddDamage','OnReceiveDamage','OnCardDealDamage','OnOtherCardReceiveDamage','OnOtherCardDealDamage'],n16_delta:['OnAfterOtherCardChangeAttack'],n16_gained:['OnAfterGainDefense','OnAfterOtherCardGainDefense']};
  if(need16[x.kind]&&!need16[x.kind].includes(cb16))fail('此处无法读取'+numDefs14[x.kind].text);
  if(x.kind==='n15_index'&&!scope.list15)fail('当前序号需要列表遍历。');
  if(x.kind==='result14'&&!scope.calc)fail('请在产生计算结果的容器中使用「计算结果」。');

@@ -1,0 +1,39 @@
+#ksDialog{width:min(1100px,94vw);height:min(800px,92vh);padding:0;max-width:none;border:0;border-radius:15px;color:#17314a;background:white;overflow:hidden}
+#ksDialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#ksDialog::backdrop{background:#0b2039ab}
+#ksDialog .ksTop,#ksDialog .ksFoot,#ksDialog .ksTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#ksDialog .ksTop,#ksDialog .ksFoot{padding:14px 20px;background:#f1f6fb}
+#ksDialog .ksTop strong{font-size:18px}
+#ksDialog span{flex:1;font-size:13px}
+#ksDialog button{white-space:nowrap}
+#ksDialog .ksGrid{display:grid;grid-template-columns:60% 40%;min-height:0}
+#ksDialog section{display:flex;flex-direction:column;gap:10px;padding:16px;min-height:0;min-width:0}
+#ksDialog select{width:auto;flex:1;min-width:0}
+#ksDialog #ksCode{flex:1;width:100%;min-height:0;resize:none;white-space:pre;overflow:auto;background:#10253a;color:#e4f3ff;tab-size:2;font:15px/1.7 Consolas,monospace;padding:15px;border-radius:10px;box-sizing:border-box}
+#ksDialog aside{display:block;overflow:auto;background:white;padding:20px 16px;border-left:1px solid #d4e2ee;font-size:14px}
+#ksReport{background:#e7f7f2;color:#12604f;margin:12px 0 20px;padding:14px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#ksReport.ksError{background:#fff0e7;color:#a73416}
+#ksDialog summary{cursor:pointer;font-weight:bold;padding:10px 0}
+#ksDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Consolas,monospace}
+#ksStage{position:fixed;left:-4000px;top:0;width:1200px;height:800px;visibility:hidden;pointer-events:none}
+#ksDialog button:disabled{opacity:.52;cursor:default}
+#ks3Panel{width:min(990px,94vw);height:min(740px,88vh);padding:0;border:0;border-radius:14px;color:#16344c;overflow:hidden}
+#ks3Panel[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#ks3Panel::backdrop{background:#0b2039ab}
+#ks3Panel .ksTop{flex-wrap:wrap}
+#ks3Panel input{flex:1;min-width:150px}
+#ks3Panel select{width:auto}
+#ks3Body{display:grid;grid-template-columns:32% 68%;min-height:0;grid-template-rows:100%}
+#ks3Body nav{display:flex;flex-direction:column;background:#eff5fc;padding:12px;gap:8px}
+#ks3List,#ks3Body section{overflow:auto}
+#ks3List button{display:block;width:100%;text-align:left;padding:10px;color:inherit;background:transparent;border:0}
+#ks3List small{display:block;margin-top:4px;opacity:.8}
+#ks3List button:hover{background:#dce9f7}
+#ks3List button[aria-current]{background:#204570;color:white}
+#ks3Body section{padding:22px;overflow-wrap:anywhere;line-height:1.6}
+#ks3Body h2{margin:6px 0}
+#ks3Body pre{background:#142b40;color:#b4f7dc;white-space:pre-wrap;padding:14px;border-radius:8px}
+#ks3Note{border-left:3px solid #d6a33b;background:#fff6dc;padding:10px;margin-bottom:14px}
+#ks3Body details p{white-space:pre-line}
+#ks3Body section p:last-of-type{font-size:13px;color:#586d82}
+#ks3Panel .ksTop{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#f1f6fb}

@@ -108,6 +108,10 @@ class Handler(BaseHTTPRequestHandler):
      os.startfile(OUT);return self.respond({})
     size=int(self.headers.get('Content-Length','-1'))
     if not 0<=size<=12000000:return self.send_error(413)
+    if p=='/script/check':
+     from script_check import check_card
+     if not 0<size<=150000 or self.headers.get('Transfer-Encoding'):return self.send_error(413)
+     return self.respond(check_card(json.loads(self.rfile.read(size)),defaults,ROOT))
     raw=self.rfile.read(size)
     if p=='/install/detect':
      prev=home/'上次装包目录.txt'
